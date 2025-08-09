@@ -1,0 +1,110 @@
+<div class="right-part">
+
+  <div class="sign-up-form">
+      <div class="sign-up-title">
+          Sign up as a Company
+      </div>
+
+      <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()" class="form-body">
+
+          <div class="double-input-container">
+              <div class="input-field">
+                  <input 
+                      type="text" 
+                      id="company-arabic-name" 
+                      formControlName="companyArabicName"
+                      placeholder="Company Arabic Name" 
+                      [class.error]="isFieldInvalid('companyArabicName')">
+                  <div class="error-message" *ngIf="isFieldInvalid('companyArabicName')">
+                      {{ getFieldError('companyArabicName') }}
+                  </div>
+              </div>
+              <div class="input-field">
+                  <input 
+                      type="text" 
+                      id="company-english-name" 
+                      formControlName="companyEnglishName"
+                      placeholder="Company English Name" 
+                      [class.error]="isFieldInvalid('companyEnglishName')">
+                  <div class="error-message" *ngIf="isFieldInvalid('companyEnglishName')">
+                      {{ getFieldError('companyEnglishName') }}
+                  </div>
+              </div>
+          </div>
+
+          <div class="double-input-container">
+              <div class="input-field">
+                  <input 
+                      type="email" 
+                      id="email-address" 
+                      formControlName="emailAddress"
+                      placeholder="Email Address" 
+                      [class.error]="isFieldInvalid('emailAddress')">
+                  <div class="error-message" *ngIf="isFieldInvalid('emailAddress')">
+                      {{ getFieldError('emailAddress') }}
+                  </div>
+              </div>
+              <div class="input-field">
+                  <input 
+                      type="tel" 
+                      id="phone-number" 
+                      formControlName="phoneNumber"
+                      placeholder="Phone Number"
+                      [class.error]="isFieldInvalid('phoneNumber')">
+                  <div class="error-message" *ngIf="isFieldInvalid('phoneNumber')">
+                      {{ getFieldError('phoneNumber') }}
+                  </div>
+              </div>
+          </div>
+
+          <div class="double-input-container">
+              <div class="input-field">
+                  <input 
+                      type="url" 
+                      id="website-url" 
+                      formControlName="websiteUrl"
+                      placeholder="Website URL"
+                      [class.error]="isFieldInvalid('websiteUrl')">
+                  <div class="error-message" *ngIf="isFieldInvalid('websiteUrl')">
+                      {{ getFieldError('websiteUrl') }}
+                  </div>
+              </div>
+              <div class="input-field">
+                  <input 
+                      type="file" 
+                      id="company-logo" 
+                      (change)="onFileSelected($event)"
+                      accept="image/jpeg,image/png,image/gif">
+                  <div class="file-info" *ngIf="signUpForm.get('companyLogo')?.value">
+                      File selected: {{ signUpForm.get('companyLogo')?.value?.name }}
+                  </div>
+                  <div class="logo-preview" *ngIf="selectedLogoPreview">
+                      <img [src]="selectedLogoPreview" alt="Company Logo Preview" class="logo-image">
+                      <button type="button" class="remove-logo-btn" (click)="removeLogo()">
+                          Remove Logo
+                      </button>
+                  </div>
+              </div>
+          </div>
+          
+          <div class="do-have-account-next">
+              <span class="do-have-account">
+                  Do you have an account? <a routerLink="/login">Sign in</a>
+              </span>
+              <button 
+                  type="submit" 
+                  class="nav-button" 
+                  id="next-btn"
+                  [disabled]="isSubmitting || signUpForm.invalid">
+                  <div>
+                      {{ isSubmitting ? 'Submitting...' : 'Next' }}
+                  </div>
+                  <img src="arrow-Icon.svg" alt="next-arrow-icon" *ngIf="!isSubmitting">
+              </button>
+          </div>
+      </form>
+  </div>
+  
+  <app-footer class="footer-section"></app-footer>
+
+</div>

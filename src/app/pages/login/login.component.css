@@ -1,0 +1,270 @@
+.right-part {
+    position: relative;
+    color: #000000;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-form {
+    width: 100%;
+    height: auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-title{
+    font-size: 32px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 24px;
+    letter-spacing: 0%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 10px;
+}
+
+#reset-pass{
+    margin-bottom: 100px ;
+}
+
+.message-visible{
+    display: flex;
+}
+
+.message-invisible{
+    display: none;
+}
+
+
+#success-message {
+    flex-direction: row;
+    column-gap: 24px;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 150%;
+    letter-spacing: 0%;
+    background-color: #6BCD9526;
+    padding: 10px;
+    border: #6BCD95 1px solid;
+    margin-bottom: 16px;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#success-message img {
+    width: 24px;
+    height: 24px;
+}
+
+.resend-div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    font-weight: 400;
+    width: 523px;
+}
+.resend-div a {
+    text-decoration: underline;
+    text-decoration-thickness: 0%;
+    text-underline-offset: 25%;
+    text-decoration-skip-ink: all;
+    text-decoration-style: solid;
+    font-size: 14px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    font-style: normal;
+    color: #000000;
+}
+
+.input-field input{
+    padding-left: 10px;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: #BEBEBE 1px solid;
+    width: 584px;
+    height: 52px;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 20px;
+    letter-spacing: 0%;
+    transition: font-size 0.5s, border-bottom 0.5s;
+}
+
+#password-field {
+    position: relative;
+}
+
+#show-password-div {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    cursor: pointer;
+}
+
+.input-field input::placeholder {
+    color: #BEBEBE;
+}
+
+.input-field input:focus{
+    outline: none;
+    border-bottom: #000000 1px solid;
+    font-size: 17px;
+}
+
+.form-body{
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+}
+
+.remember-me-forget-password{
+    position: relative;
+    font-size: 12px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: 150%;
+    letter-spacing: -1%;
+    display: flex;
+    flex-direction: row;
+}
+
+.remember-me{
+    display: flex;
+    align-items: center;
+    column-gap: 4px;
+}
+
+.forgot-password{
+    position: absolute;
+    right: 0;
+}
+
+.forgot-password a{
+    text-decoration: none;
+    color: #000000;
+}
+
+.login-button {
+    width: 594px;
+    height: 34px;
+    border-radius: 4px;
+    background-color: #000000;
+    color: #F0F0F0;
+    padding: 6px 12px 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 150%;
+    letter-spacing: -1%;
+    font-style: normal;
+    border: none;
+    cursor: pointer;
+}
+
+.dont-have-account {
+    font-size: 12px;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 14px;
+    letter-spacing: 0%;
+    color: #000000;
+    margin-top: 16px;
+}
+
+.dont-have-account a {
+    text-decoration: underline;
+    text-decoration-thickness: 0%;
+    text-underline-offset: 25%;
+    text-decoration-style: solid;
+    color: #000000;
+}
+
+/* Validation Styles */
+.input-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 4px;
+    margin-left: 10px;
+    line-height: 1.2;
+}
+
+/* Error state for inputs */
+input.error {
+    border-bottom: #dc3545 2px solid !important;
+    color: #dc3545;
+}
+
+input.error:focus {
+    border-bottom: #dc3545 2px solid !important;
+    color: #dc3545;
+}
+
+/* Disabled button state */
+.login-button:disabled {
+    background-color: #6c757d !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.login-button:disabled:hover {
+    background-color: #6c757d !important;
+    cursor: not-allowed;
+}
+
+/* Success state for valid inputs */
+input.ng-valid.ng-touched {
+    border-bottom: #28a745 1px solid;
+}
+
+/* Focus state for valid inputs */
+input.ng-valid.ng-touched:focus {
+    border-bottom: #000000 1px solid;
+    color: #000000;
+}
+
+/* Password field specific styles */
+#password-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#show-password-div {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 1;
+}
+
+#password-field .error-message {
+    margin-top: 4px;
+    margin-left: 10px;
+}
+

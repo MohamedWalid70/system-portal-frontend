@@ -1,0 +1,63 @@
+<div class="right-part">
+
+    <div class="login-form">
+        <div class="login-title" id="reset-pass">
+            Enter the OTP Code
+        </div>
+        
+        <div class="otp-info">
+            <p>We've sent a 6-digit verification code to your email address.</p>
+            <div>Please enter the <div class="tooltip">code<span class="tooltiptext">{{receivedOtpCode}}</span></div> below to verify your account.
+            </div>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" class="form-body">
+
+            <div class="input-field">
+                <input 
+                    type="text" 
+                    id="otp" 
+                    name="otp" 
+                    [(ngModel)]="otp"
+                    placeholder="Enter 6-digit OTP" 
+                    maxlength="6"
+                    pattern="[0-9]*"
+                    inputmode="numeric"
+                    required
+                    [class.error]="isOtpInvalid()">
+                <div class="error-message" *ngIf="isOtpInvalid()">
+                    {{ getOtpError() }}
+                </div>
+            </div>
+
+            <div class="resend-section">
+                <span class="resend-text">
+                    Didn't receive the code? 
+                    <button 
+                        type="button" 
+                        class="resend-button" 
+                        (click)="resendOtp()"
+                        [disabled]="!canResendOtp()">
+                        {{ getResendText() }}
+                    </button>
+                </span>
+                <div class="resend-info" *ngIf="resendAttempts > 0">
+                    <span *ngIf="resendAttempts < maxResendAttempts">
+                        Resend attempts: {{ resendAttempts }}/{{ maxResendAttempts }}
+                    </span>
+                    <span *ngIf="resendAttempts >= maxResendAttempts" class="max-attempts">
+                        Maximum resend attempts reached. Please contact support.
+                    </span>
+                </div>
+            </div>
+
+            <button 
+                type="submit" 
+                class="login-button"
+                [disabled]="isSubmitting || !isOtpValid()">
+                {{ isSubmitting ? 'Verifying...' : 'Verify OTP' }}
+            </button>
+        </form>
+    </div>
+    <app-footer class="footer-section"></app-footer>
+</div>

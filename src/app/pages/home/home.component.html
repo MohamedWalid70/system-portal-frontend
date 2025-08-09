@@ -1,0 +1,16 @@
+<div class="right-part">
+
+    <div class="login-form">
+        <div class="login-title" id="reset-pass">
+            Welcome {{currentLoggedInUserCompany?.englishName}}
+        </div>
+        <div class="form-body" method="post">
+
+            <div class="img-field">
+                <img [src]="imageUrl" alt="" srcset="" id="logo">
+            </div>
+
+            <button type="button" (click)="logout()" routerLink="/login" class="login-button">Logout</button>
+        </div>
+    </div>
+</div>

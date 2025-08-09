@@ -1,0 +1,69 @@
+<div class="right-part">
+
+    <div class="login-form">
+        <div class="login-title">
+            Login to your account
+        </div>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-body">
+
+            <div class="input-field">
+                <input 
+                    type="email" 
+                    id="email" 
+                    formControlName="email"
+                    placeholder="Email Address" 
+                    [class.error]="isFieldInvalid('email')">
+                <div class="error-message" *ngIf="isFieldInvalid('email')">
+                    {{ getFieldError('email') }}
+                </div>
+            </div>
+
+            <div class="input-field" id="password-field">
+                <input 
+                    [type]="showPassword ? 'text' : 'password'" 
+                    id="password" 
+                    formControlName="password"
+                    placeholder="Password" 
+                    [class.error]="isFieldInvalid('password')">
+                <div id="show-password-div" (click)="togglePasswordVisibility()">
+                    <img src="Vector.svg" alt="show-password-icon">
+                </div>
+                <div class="error-message" *ngIf="isFieldInvalid('password')">
+                    {{ getFieldError('password') }}
+                </div>
+            </div>
+            
+            <div class="remember-me-forget-password">
+                <div class="remember-me">
+                    <input type="checkbox" id="remember-me" formControlName="rememberMe">
+                    <label for="remember-me">Remember me</label>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="pages/forget-password.html">Forgot Password?</a>
+                </div>
+            </div>
+
+            <button 
+                type="submit" 
+                class="login-button"
+                [disabled]="isSubmitting || loginForm.invalid">
+                {{ isSubmitting ? 'Signing in...' : 'Sign in' }}
+            </button>
+        </form>
+        <span class="dont-have-account">
+            Don't have an account? <a routerLink="/sign-up">Sign up</a>
+        </span>
+    </div>
+    <div class="footer">
+        <div>
+            Privacy Policy
+        </div>
+        <div>
+            Terms & Conditions
+        </div>
+        <div>
+            Contact Us
+        </div>
+    </div>
+</div>
