@@ -1,0 +1,31 @@
+<div class="navbar-container">
+    
+    @if(isAdminLogged){
+        <div id="user-info">
+            <div>Welcome, {{currentUser.englishName}}</div>
+            <div>{{currentUser.email}}</div>
+        </div>
+    }
+    @else {
+        @if(imageUrl!=''&&imageUrl!=undefined){
+            <div id="navbar-info">
+                <div id="user-img">
+                    <img [src]="imageUrl" alt="" srcset="" id="logo">
+                </div>  
+                <div id="user-info">
+                    <div>Welcome, {{currentLoggedCompany.englishName}}</div>
+                    <div>{{currentLoggedCompany.email}}</div>
+                </div>
+            </div>
+        }
+        @else {
+            <div id="user-info">
+                <div>Welcome, {{currentLoggedCompany.englishName}}</div>
+                <div>{{currentLoggedCompany.email}}</div>
+            </div>
+        }
+    }
+    <button id="logout-btn" (click)="logout()">
+        Logout
+    </button>
+</div>

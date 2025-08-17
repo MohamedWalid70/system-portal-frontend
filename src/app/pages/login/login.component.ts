@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { authService } from '../../services/auth-services/auth.service';
-import { LoggedCompany } from '../../interfaces/loggedCompany';
+import { LoggedUser } from '../../interfaces/auth-interfaces/logging-user';
 import { LoggingInService } from '../../services/logging-in/logging-in.service';
 
 @Component({
@@ -14,8 +14,9 @@ import { LoggingInService } from '../../services/logging-in/logging-in.service';
 })
 export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
-  isSubmitting = false;
-  showPassword = false;
+  isSubmitting: boolean = false;
+  showPassword: boolean = false;
+  heading: string = "Login to your account"
 
   constructor(
     private _fb: FormBuilder, 
@@ -24,6 +25,12 @@ export class LoginComponent implements OnInit {
     private _router: Router) {}
 
   ngOnInit(): void {
+    if(window.location.pathname=="/admin-login"){
+      this.heading = "Login as admin";
+    }
+    else{
+      this.heading = "Login to your account";
+    }
     this.initForm();
   }
 
@@ -40,29 +47,50 @@ export class LoginComponent implements OnInit {
       this.isSubmitting = true;
       console.log('Login form submitted:', this.loginForm.value);
       
-      let loggedCompany: LoggedCompany = {
+      let LoggedUser: LoggedUser = {
         email : this.loginForm.controls["email"].value,
         password : this.loginForm.controls["password"].value 
       }
 
-      // Here you would typically call your authentication service
-      this._authService.signIn(loggedCompany).subscribe({
-        next: (response) => {
-          console.log('Login successful:', response);
-          this._loggingInService.setCurrentLoggedInUser(response);
-          this._loggingInService.changeLoginStatus(true);
-          alert(`Welcome ${response.englishName}`);
-          setTimeout(() => {
+      if(window.location.pathname == "/admin-login"){
+        this._authService.adminSignIn(LoggedUser).subscribe({
+
+          next: (response) => {
+              
+            this._loggingInService.setCurrentLoggedInUser(response);
+            this._loggingInService.changeLoginStatus(true);
+            this._loggingInService.setCurrentAdminLoginStatus(true);
+            
+            alert(`Welcome ${response.englishName}`);
             this.isSubmitting = false;
+
+            this._router.navigate(['/dashboard']);
+          },
+          error: (error) => {
+            console.log('login failed',error);
+            alert("Incorrect email or password");
+            this.isSubmitting = false;
+          }
+        })
+      }
+      else{
+        this._authService.signIn(LoggedUser).subscribe({
+          next: (response) => {
+            console.log('Login successful:', response);
+            this._loggingInService.setCurrentLoggedInCompany(response);
+            this._loggingInService.changeLoginStatus(true);
+            alert(`Welcome ${response.englishName}`);
+            this.isSubmitting = false;
+            
             this._router.navigate(['/home']);
-          }, 500);
-        },
-        error: (error) => {
-          console.error('Login failed:', error);
-          alert("Incorrect email or password");
-          this.isSubmitting = false;
-        }
-      });
+          },
+          error: (error) => {
+            console.error('Login failed:', error);
+            alert("Incorrect email or password");
+            this.isSubmitting = false;
+          }
+        });
+      }
       
     } else {
       this.markFormGroupTouched();

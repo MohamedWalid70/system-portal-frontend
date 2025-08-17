@@ -1,16 +1,66 @@
-<div class="right-part">
-
-    <div class="login-form">
-        <div class="login-title" id="reset-pass">
-            Welcome {{currentLoggedInUserCompany?.englishName}}
-        </div>
-        <div class="form-body" method="post">
-
-            <div class="img-field">
-                <img [src]="imageUrl" alt="" srcset="" id="logo">
-            </div>
-
-            <button type="button" (click)="logout()" routerLink="/login" class="login-button">Logout</button>
-        </div>
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1>Home</h1>
+      <p>Manage your employees</p>
     </div>
+  
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Employees</h2>
+        <button class="action-btn add-btn" (click)="addUser()">Add</button>
+      </div>
+  
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+                @for(header of userHeaders; track $index){
+                    <th>{{ header }}</th>
+                }
+            </tr>
+          </thead>
+          <tbody>
+            
+            <ng-container>
+                @for(user of users; track user.id){
+                    <tr>
+                        <td>{{ user.englishName }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.phoneNumber }}</td>
+                        <td>
+                            <button class="action-btn edit-btn" (click)="editUser(user)">Update</button>
+                        </td>
+                        <td>
+                            <button class="action-btn delete-btn" (click)="deleteUser(user)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </ng-container>
+  
+          </tbody>
+        </table>
+      </div>
+  
+      <div class="table-footer">
+        <div class="pagination-info">
+          Showing {{ users.length }} of {{ users.length }} entries
+        </div>
+        <div class="pagination-controls">
+          <button class="pagination-btn" disabled>Previous</button>
+          <span class="page-info">Page 1 of 1</span>
+          <button class="pagination-btn" disabled>Next</button>
+        </div>
+      </div>
+    </div>
+
 </div>
+
+<app-user-modal
+[isOpen]="isModalOpen"
+[isEditMode]="isEditMode"
+[userToEdit]="userToEdit"
+(closeModal)="closeModal()"
+(addUser)="handleAddUser($event)"
+(editUser)="handleEditUser($event)"
+></app-user-modal>

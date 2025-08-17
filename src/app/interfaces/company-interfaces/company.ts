@@ -4,6 +4,9 @@ export interface Company{
     email: string,
     phoneNumber? : string,
     websiteUrl? : string,
-    logoFile? : File,
-    password: string
+    logoPath? : string,
+    logoFileName? : string,
+    logoContentType? : string,
+    password: string,
+    otpId: string
 }

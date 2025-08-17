@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { CurrentCompany } from '../../interfaces/currentCompany';
+import { CurrentCompany } from '../../interfaces/company-interfaces/current-company';
+import { User } from '../../interfaces/user-interfaces/user';
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +17,16 @@ export class LoggingInService {
     id: 0
   });
 
+  private _currentLoggedInUser = new BehaviorSubject<User>({
+    email: "",
+    id: 0,
+    englishName: "",
+    phoneNumber: ""
+  })
+
+
+  private _isAdminLoggedIn = new BehaviorSubject<boolean>(false);
+
   constructor() { }
 
   changeLoginStatus(status: boolean) : void{
@@ -26,12 +37,29 @@ export class LoggingInService {
     return this._loggedIn.asObservable();
   }
 
-  setCurrentLoggedInUser(currentCompany: CurrentCompany) : void{
+  setCurrentLoggedInCompany(currentCompany: CurrentCompany) : void{
     this._currentLoggedInCompany.next(currentCompany)
   }
 
-  getCurrentLoggedInUser(): Observable<CurrentCompany>{
+  getCurrentLoggedInCompany(): Observable<CurrentCompany>{
     return this._currentLoggedInCompany.asObservable();
+  }
+
+
+  getCurrentAdminLoginStatus(): Observable<boolean>{
+    return this._isAdminLoggedIn.asObservable();
+  }
+
+  setCurrentAdminLoginStatus(ads: boolean): void{
+    this._isAdminLoggedIn.next(ads);
+  }
+
+  getCurrentLoggedInUser(): Observable<User> {
+    return this._currentLoggedInUser.asObservable();
+  }
+
+  setCurrentLoggedInUser(currentUser: User): void {
+    this._currentLoggedInUser.next(currentUser);
   }
 
 }

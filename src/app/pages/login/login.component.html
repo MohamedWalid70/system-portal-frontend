@@ -2,7 +2,7 @@
 
     <div class="login-form">
         <div class="login-title">
-            Login to your account
+            {{heading}}
         </div>
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="form-body">
 
@@ -64,6 +64,9 @@
         </div>
         <div>
             Contact Us
+        </div>
+        <div>
+            <a routerLink="/admin-login" class="admin-link">Admin Login</a>
         </div>
     </div>
 </div>

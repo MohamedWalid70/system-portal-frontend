@@ -42,3 +42,4 @@ describe('NotFoundComponent', () => {
     expect(window.history.back).toHaveBeenCalled();
   });
 });
+

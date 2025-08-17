@@ -1,34 +1,24 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
-import { Company } from '../../interfaces/company';
 import { environment } from '../../../environments/environment.development';
-import { LoggedCompany } from '../../interfaces/loggedCompany';
-import { BehaviorSubject } from 'rxjs'; 
-import { CurrentCompany } from '../../interfaces/currentCompany';
+import { LoggedUser } from '../../interfaces/auth-interfaces/logging-user';
+import { CurrentCompany } from '../../interfaces/company-interfaces/current-company';
+import { User } from '../../interfaces/user-interfaces/user';
 
 @Injectable({
   providedIn: 'root'
 })
 export class authService {
 
-  private _companyInfo = new BehaviorSubject<Company>({
-
-    arabicName: '',
-    englishName: '',
-    email: '',
-    logoFile: undefined,
-    password: '',
-    phoneNumber: undefined,
-    websiteUrl: undefined
-
-  });
-
-
   constructor(private _http: HttpClient) {}
 
-  signIn(company: LoggedCompany) : Observable<CurrentCompany>{
-    return this._http.post<any>(`${environment.baseUrl}/system-portal/auth`, company)
+  signIn(company: LoggedUser) : Observable<CurrentCompany>{
+    return this._http.post<any>(`${environment.baseUrl}/system-portal/auth/company`, company);
+  }
+
+  adminSignIn(user: LoggedUser): Observable<User>{
+    return this._http.post<any>(`${environment.baseUrl}/system-portal/auth/admin`, user);
   }
 
 }

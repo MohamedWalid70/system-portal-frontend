@@ -5,6 +5,7 @@ import { FooterComponent } from '../../components/footer/footer.component';
 import { ProgressBarService } from '../../services/progress-bar/progress-bar.service';
 import { Router } from '@angular/router';
 import { OtpService } from '../../services/otp-service/otp.service';
+import { Otp } from '../../interfaces/otp-interfaces/otp';
 
 @Component({
   selector: 'app-otp-validation',
@@ -15,7 +16,7 @@ import { OtpService } from '../../services/otp-service/otp.service';
 export class OtpValidationComponent {
 
   otp : string = "";
-  receivedOtpCode: number=0;
+  receivedOtp: Otp= {id:'', timeToExpireInSeconds:60, value:0};
   isSubmitting = false;
   resendCountdown : number = 0;
   maxResendAttempts : number = 3;
@@ -28,7 +29,11 @@ export class OtpValidationComponent {
 
   ngOnInit(){
     this._progressBarService.advanceProgress(2);
-    this._otpService.getOtpCode().subscribe(rotp => this.receivedOtpCode=rotp);
+    let subscription = this._otpService.getOtpCode().subscribe(rotp => 
+      {
+        this.receivedOtp = rotp;
+        subscription.unsubscribe();
+      });
   }
 
   // Validation methods
@@ -64,30 +69,23 @@ export class OtpValidationComponent {
 
   resendOtp(): void {
     if (this.canResendOtp()) {
-      
-      this.resendAttempts++;
-      this.resendCountdown = 60; // 60 seconds countdown
-      
-      this._otpService.getOtpCode().subscribe(rotp => this.receivedOtpCode=rotp);
-
-      // Start countdown
-      const countdownInterval = setInterval(() => {
-        this.resendCountdown--;
-        if (this.resendCountdown <= 0) {
-          clearInterval(countdownInterval);
-        }
-      }, 1000);
-
+    
       console.log('Resending OTP...');
-      // Here you would typically call your service to resend OTP
-      // this.authService.resendOtp().subscribe({
-      //   next: (response) => {
-      //     console.log('OTP resent successfully');
-      //   },
-      //   error: (error) => {
-      //     console.error('Failed to resend OTP:', error);
-      //   }
-      // });
+      let subscription = this._otpService.getOtpCode().subscribe(
+        rotp => {
+          this.receivedOtp=rotp
+          this.resendCountdown = this.receivedOtp.timeToExpireInSeconds
+          this.resendAttempts++;
+
+          // Start countdown
+          const countdownInterval = setInterval(() => {
+            this.resendCountdown--;
+            if (this.resendCountdown <= 0) {
+              clearInterval(countdownInterval);
+            }
+          }, 1000);
+          subscription.unsubscribe();
+        });
     }
   }
 
@@ -96,18 +94,28 @@ export class OtpValidationComponent {
       this.isSubmitting = true;
       console.log('OTP validation form submitted:', { otp: this.otp });
       
-      // For now, just simulate a delay
-      if(this.receivedOtpCode != Number(this.otp)){
+      if(this.receivedOtp?.value != Number(this.otp)){
         alert("Incorrect OTP Code!");
         this.isSubmitting = false;
         return;
       }
 
-      setTimeout(() => {
-        this.isSubmitting = false;
-        this._progressBarService.setACStatus(3);
-        this._router.navigate(['/create-password']);
-      }, 500);
+      let subscription = this._otpService.verifyOtpCode({id: this.receivedOtp.id}).subscribe({
+          
+        next: (response) => {
+          this.isSubmitting = false;
+          this._progressBarService.setACStatus(3);
+          this._otpService.setCurrentOtp(this.receivedOtp);
+          this._router.navigate(['/create-password']);
+          subscription.unsubscribe();
+        },
+        error: (response) => {
+          console.log(response);
+          alert("The OTP code is expired");
+          this.isSubmitting = false;
+          subscription.unsubscribe();
+        }
+      })
     }
   }
 }

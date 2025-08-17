@@ -1,4 +1,4 @@
-export interface LoggedCompany{
+export interface LoggedUser{
     email: string,
     password: string
 }

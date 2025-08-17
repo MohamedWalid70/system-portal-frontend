@@ -1,0 +1,105 @@
+<app-navbar></app-navbar>
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage OTPs, Users, and Companies</p>
+  </div>
+
+  <div class="table-selector">
+    <button 
+      class="selector-btn" 
+      [class.active]="activeTable === 'otps'"
+      (click)="setActiveTable('otps')">
+      <i class="icon">🔐</i>
+      OTPs
+    </button>
+    <button 
+      class="selector-btn" 
+      [class.active]="activeTable === 'users'"
+      (click)="setActiveTable('users')">
+      <i class="icon">👥</i>
+      Employees
+    </button>
+    <button 
+      class="selector-btn" 
+      [class.active]="activeTable === 'companies'"
+      (click)="setActiveTable('companies')">
+      <i class="icon">🏢</i>
+      Companies
+    </button>
+  </div>
+
+  <div class="table-container">
+    <div class="table-header">
+      <h2>{{ activeTable.charAt(0).toUpperCase() + activeTable.slice(1) }}</h2> 
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th *ngFor="let header of getTableHeaders()">{{ header }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- OTPs Table -->
+          <ng-container *ngIf="activeTable === 'otps'">
+            <tr *ngFor="let otp of otps">
+              <td>{{ otp.value }}</td>
+              <td>{{ otp.transmissionTime | date:'short' }}</td>
+              <td>
+                <span class="status-badge" [class]="otp.isVerified ? 'status-active' : 'status-inactive'">
+                  {{ otp.isVerified ? 'Yes' : 'No' }}
+                </span>
+              </td>
+              <td>{{ otp.verificationTime ? (otp.verificationTime | date:'short') : 'N/A' }}</td>
+              <td>{{ otp.timeToExpireInSeconds }}s</td>
+            </tr>
+          </ng-container>
+
+          <!-- Users Table -->
+          <ng-container *ngIf="activeTable === 'users'">
+            <tr *ngFor="let user of users">
+              <td>{{ user.englishName }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.phoneNumber }}</td>
+            </tr>
+          </ng-container>
+
+          <!-- Companies Table -->
+          <ng-container *ngIf="activeTable === 'companies'">
+            <tr *ngFor="let company of companies">
+              <td>{{ company.englishName }}</td>
+              <td>{{ company.arabicName }}</td>
+              <td>{{ company.email }}</td>
+              <td>{{ company.phoneNumber || 'N/A' }}</td>
+              <td>
+                <span class="status-badge" [class]="company.isEmailVerified ? 'status-active' : 'status-inactive'">
+                  {{ company.isEmailVerified ? 'Verified' : 'Not Verified' }}
+                </span>
+              </td>
+              <td>{{ company.otpValue || 'N/A' }}</td>
+              <td>
+                <a *ngIf="company.websiteUrl" [href]="'https://' + company.websiteUrl" target="_blank" class="website-link">
+                  {{ company.websiteUrl }}
+                </a>
+                <span *ngIf="!company.websiteUrl">N/A</span>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <div class="pagination-info">
+        Showing {{ getTableData().length }} of {{ getTableData().length }} entries
+      </div>
+      <div class="pagination-controls">
+        <button class="pagination-btn" disabled>Previous</button>
+        <span class="page-info">Page 1 of 1</span>
+        <button class="pagination-btn" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</div>

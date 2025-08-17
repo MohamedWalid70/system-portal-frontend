@@ -3,9 +3,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { ProgressBarService } from '../../services/progress-bar/progress-bar.service';
-import { Company } from '../../interfaces/company';
+import { Company } from '../../interfaces/company-interfaces/company';
 import { CompanyService } from '../../services/company-services/company.service';
 import { Router } from '@angular/router';
+import { OtpService } from '../../services/otp-service/otp.service';
 
 @Component({
   selector: 'app-password-creation',
@@ -21,10 +22,12 @@ export class PasswordCreationComponent {
   showConfirmPassword = false;
   isSubmitting = false;
 
+
   constructor(
     private _progressBarService : ProgressBarService,
     private _companyService : CompanyService,
-    private _router: Router
+    private _router: Router,
+    private _otpService: OtpService
   ){}
 
   ngOnInit(){
@@ -109,45 +112,38 @@ export class PasswordCreationComponent {
       
       let previousCompanyInfo:Company;
       
-      this._companyService.getCurrentCompanyInfo().subscribe(compInfo => {
+      let subscription = this._companyService.getCurrentCompanyInfo().subscribe(compInfo => {
+
         previousCompanyInfo = compInfo;
 
         previousCompanyInfo.password = this.password;
 
-        let formData : FormData = new FormData();
+        let otpSubscription = this._otpService.getCurrentOtp().subscribe(currentOtp =>{
 
-        // if(previousCompanyInfo.logoFile)
-        //   formData.append('logoFile', previousCompanyInfo.logoFile);
+          previousCompanyInfo.otpId = currentOtp.id;
 
-        formData.append('arabicName', previousCompanyInfo.arabicName)
-        formData.append('englishName', previousCompanyInfo.englishName)
-        formData.append('email', previousCompanyInfo.email)
-        formData.append('password', previousCompanyInfo.password)
-        if(previousCompanyInfo.logoFile)
-          formData.append('logoFile', previousCompanyInfo.logoFile)
-
-        if(previousCompanyInfo.websiteUrl)
-          formData.append('websiteUrl',previousCompanyInfo.websiteUrl)
-
-        if(previousCompanyInfo.phoneNumber)
-          formData.append('phoneNumber',previousCompanyInfo.phoneNumber)
-
-        let subsctiption = this._companyService.registerCompany(formData).subscribe({
+          let subscription2 = this._companyService.registerCompany(previousCompanyInfo).subscribe({
           
-          next: (response) => {
-            console.log(response);
-            setTimeout(() => {
+            next: (response) => {
+              console.log(response);
               alert("Account has been created successfully");
               this._router.navigate(['/login']);
-            }, 2000);
-          },
-          error: (response) => {
-            console.log(response, previousCompanyInfo);
-            alert("Please, follow the known rules to create an account");
-            subsctiption.unsubscribe();
+              subscription.unsubscribe();
+              otpSubscription.unsubscribe();
+              subscription2.unsubscribe();
+            },
+            error: (response) => {
+              
+              console.log(response, previousCompanyInfo);
+              alert("Please, follow the known rules to create an account");
+              subscription.unsubscribe();
+              otpSubscription.unsubscribe();
+              subscription2.unsubscribe();
+            }
+          });
+        })
 
-          }
-        });
+
       });
 
       this.isSubmitting = false;

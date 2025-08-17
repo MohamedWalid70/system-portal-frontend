@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { ProgressBarService } from '../../services/progress-bar/progress-bar.service';
 import { Router } from '@angular/router';
-import { Company } from '../../interfaces/company';
+import { Company } from '../../interfaces/company-interfaces/company';
 
 @Component({
   selector: 'app-sign-up',
@@ -35,11 +35,11 @@ export class SignUpComponent implements OnInit {
 
   private initForm(): void {
     this.signUpForm = this._fb.group({
-      companyArabicName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
-      companyEnglishName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
-      emailAddress: ['', [Validators.required, Validators.email]],
-      phoneNumber: ['', [Validators.pattern(/^[0-9]{10,15}$/)]],
-      websiteUrl: ['', [Validators.pattern(/^https?:\/\/.+/)]],
+      companyArabicName: [, [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+      companyEnglishName: [, [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+      emailAddress: [, [Validators.required, Validators.email]],
+      phoneNumber: [, [Validators.pattern(/^[0-9]{10,15}$/)]],
+      websiteUrl: [, [Validators.pattern(/^https?:\/\/.+/)]],
       companyLogo: [null]
     });
   }
@@ -49,23 +49,51 @@ export class SignUpComponent implements OnInit {
       this.isSubmitting = true;
       console.log('Form submitted:', this.signUpForm.value);
 
+      let logoFile : File | null = this.signUpForm.controls['companyLogo'].value as File;
+
       let companyInfo: Company = {
         arabicName : this.signUpForm.controls['companyArabicName'].value,
         englishName: this.signUpForm.get("companyEnglishName")?.value,
         email: this.signUpForm.controls['emailAddress'].value,
         phoneNumber: this.signUpForm.controls['phoneNumber'].value,
         websiteUrl: this.signUpForm.controls['websiteUrl'].value,
-        logoFile: this.signUpForm.controls['companyLogo'].value,
-        password: ''
+        logoContentType: logoFile?.type,
+        logoFileName: logoFile?.name,
+        password: '',
+        otpId: ''
       }
 
-      // For now, just simulate a delay
-      setTimeout(() => {
+      if(logoFile!=null){
+
+        let formData : FormData = new FormData();
+
+        formData.append('logoFile', logoFile);
+
+        let subscription = this._companyService.uploadCompanyLogo(formData).subscribe({
+            next: (response) => {
+                companyInfo.logoPath = response.logoPath
+                this._companyService.addCompanyInfo(companyInfo);
+                console.log(companyInfo);
+                this.isSubmitting = false;
+                this._progressBarService.setACStatus(2);
+                this._router.navigate(['/validate-otp'])
+                subscription.unsubscribe();
+            },
+            error: (response) => {
+              console.log(response);
+              alert("Error with the uploaded file");
+              this.isSubmitting = false;
+              subscription.unsubscribe();
+            }
+        })
+      }
+      else{
         this._companyService.addCompanyInfo(companyInfo);
-        this._progressBarService.setACStatus(2);
         this.isSubmitting = false;
+        this._progressBarService.setACStatus(2);
         this._router.navigate(['/validate-otp'])
-      }, 500);
+      }
+
     } 
     else {
       this.markFormGroupTouched();
@@ -79,7 +107,6 @@ export class SignUpComponent implements OnInit {
     });
   }
 
-  // Validation helper methods
   isFieldInvalid(fieldName: string): boolean {
     const field = this.signUpForm.get(fieldName);
     return !!(field && field.invalid && (field.dirty || field.touched));
